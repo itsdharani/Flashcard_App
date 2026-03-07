@@ -1,14 +1,15 @@
 import "../css/About.css";
-import { useOutletContext} from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
 import { useEffect } from "react";
+
 const About = () => {
- 
-        const outletContext = useOutletContext();
-        const setPageTitle = outletContext?.setPageTitle || (() => {});
-    
-        useEffect(() => {
-            setPageTitle("About");
-        }, [setPageTitle]);
+
+    const outletContext = useOutletContext();
+    const setPageTitle = outletContext?.setPageTitle || (() => {});
+
+    useEffect(() => {
+        setPageTitle("");
+    }, [setPageTitle]);
 
     return (
         <div className="about-page">
@@ -17,56 +18,42 @@ const About = () => {
                 <h1>About Flashcard App</h1>
 
                 <p>
-                    The Flashcard App is a streamlined study tool designed to help learners organize
-                    information and revise efficiently. It allows users to create custom flashcards,
-                    categorize them into folders, and review them through a simple and intuitive
-                    interface. The focus is on clarity, usability, and an experience that supports
-                    fast, distraction-free learning.
+                    The Flashcard App is a simple study tool that helps learners
+                    organize information and review efficiently. Users can create
+                    flashcards, group them into folders, and revise them through
+                    an easy flip-card interface.
                 </p>
 
-                <h2 className="about-section-title">Our Purpose</h2>
+                <h2 className="about-section-title">Purpose</h2>
                 <p>
-                    This application was developed to provide students and self-learners with a clean,
-                    reliable platform for daily revision. Many existing tools are either too limited
-                    or unnecessarily complex. Our goal is to deliver a straightforward and consistent
-                    studying experience that helps users stay productive without feeling overwhelmed.
+                    The goal of this application is to provide students with a
+                    clean and distraction-free way to revise concepts quickly
+                    without complicated features.
                 </p>
 
-                <h2 className="about-section-title">What the App Offers</h2>
+                <h2 className="about-section-title">Features</h2>
                 <ul>
-                    <li>Organized folder-based flashcard management</li>
-                    <li>Effortless card creation and editing</li>
-                    <li>Flip-card review mode for efficient revision</li>
-                    <li>Responsive UI with theme (light/dark) support</li>
-                    <li>Secure login and user authentication</li>
-                    <li>Cloud-backed storage using MongoDB & Express</li>
+                    <li>Folder-based flashcard organization</li>
+                    <li>Quick card creation and editing</li>
+                    <li>Flip-card review mode</li>
+                    <li>Light/Dark theme support</li>
+                    <li>User authentication</li>
+                    <li>MongoDB + Express backend</li>
                 </ul>
 
                 <h2 className="about-section-title">Creators</h2>
                 <ul>
                     <li>
-                        Dharani S —{" "}
-                        <a href="mailto:anu293575@gmail.com">anu293575@gmail.com</a>
+                         <a href="mailto:anu293575@gmail.com">Dharani S</a>
                     </li>
                     <li>
-                        Diya J Marar —{" "}
-                        <a href="mailto:diyajithumarar@gmail.com">diyajithumarar@gmail.com</a>
+                        <a href="mailto:diyajithumarar@gmail.com"> Diya J Marar </a>
                     </li>
                     <li>
-                        Disha Bose —{" "}
-                        <a href="mailto:dishab719@gmail.com">dishab719@gmail.com</a>
+                        <a href="mailto:dishab719@gmail.com"> Disha Bose</a>
                     </li>
                 </ul>
 
-                <h2 className="about-section-title">Project Repository</h2>
-                <a
-                    href="https://github.com/disha-bose-8/FLASHCARD-APP-PROJECT"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="github-link"
-                >
-                    View Project on GitHub
-                </a>
             </div>
         </div>
     );

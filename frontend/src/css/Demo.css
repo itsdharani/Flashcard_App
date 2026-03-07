@@ -1,3 +1,53 @@
+.demo-copy {
+    padding: 8px 6px;
+}
+
+.copy-head {
+    font-size: 1.25rem;
+    margin: 0;
+    color: var(--text-accent);
+    font-weight: 700;
+}
+
+.copy-lead {
+    margin-top: 12px;
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.feature-list {
+    margin-top: 18px;
+    list-style: none;
+    padding: 0;
+    color: var(--text-primary);
+}
+
+.feature-list li {
+    margin: 10px 0;
+    padding-left: 18px;
+    position: relative;
+}
+
+.feature-list li:before {
+    content: '•';
+    color: var(--text-accent);
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.small-note {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.demo-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 @import url("../Variables.css");
 .demo-container {
     background: none;
@@ -141,6 +191,13 @@ p {
         text-align: center;
         margin-left: 0;
     }
+    .btn-link {
+        width: 200px;
+    }
+    .demo-hero {
+        grid-template-columns: 1fr;
+    }
+    .demo-right { order: -1; }
     
     .title {
         font-size: 1.8rem;

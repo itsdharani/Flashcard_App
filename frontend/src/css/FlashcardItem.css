@@ -24,14 +24,12 @@
     transform: scale(1.03);
 }
 
-/* Desktop: Flip on hover only */
 @media (hover: hover) and (pointer: fine) {
     .flip-card:hover .flip-card-inner {
         transform: rotateX(180deg);
     }
 }
 
-/* Mobile/Touch: Flip on click/tap */
 .flip-card.flipped .flip-card-inner {
     transform: rotateX(180deg);
 }
@@ -52,7 +50,8 @@
     height: 100%;
     backface-visibility: hidden;
     border-radius: 12px;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -64,22 +63,23 @@
 
 .flip-card-front {
     background: var(--card-front);
+    color: var(--card-front-text);
     font-weight: 600;
 }
 
 .flip-card-front:hover {
-    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 .flip-card-back {
     background: var(--card-back);
+    color: var(--card-back-text);
     transform: rotateX(180deg);
 }
 
 .flip-card-back:hover {
-    box-shadow: 0 8px 20px rgba(91, 88, 235, 0.3);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
 }
-
 
 .checkbox-container {
     position: absolute;
@@ -94,20 +94,18 @@
 }
 
 .checkbox-container:hover {
-    background: none;
     transform: scale(1.1);
 }
 
 .checkbox {
-    color: var(--text-secondary);
+    color: var(--text-muted);
     font-size: 1.5rem;
     display: block;
 }
 
 .checkbox.checked {
-    color: var(--primary-color, #4f46e5);
+    color: var(--text-accent);
 }
-
 
 .edit-button-container {
     position: absolute;
@@ -126,28 +124,26 @@
 }
 
 .edit-button-container:hover {
-    background: none;
     transform: scale(1.1);
 }
 
 .edit-icon {
-    color: var(--text-color, #333);
+    color: var(--text-secondary);
     opacity: 0.8;
     font-size: 1.5rem;
 }
 
 .edit-button-container:hover .edit-icon {
     opacity: 1;
-    color: var(--primary-color, #4f46e5);
+    color: var(--text-accent);
 }
-
 
 @media (max-width: 768px) {
     .flip-card {
         width: 350px;
         height: 210px;
     }
-    
+
     .checkbox-container,
     .edit-button-container {
         top: 8px;

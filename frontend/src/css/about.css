@@ -1,71 +1,61 @@
 .about-page {
     min-height: 100vh;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 60px 20px;
+    justify-content: center;
+    padding: 60px 20px 120px;
 }
 
 .about-content {
     width: 100%;
-    max-width: 780px;
-    padding: 40px 35px;
-    border-radius: 14px;
+    max-width: 720px;
+    padding: 40px;
+    border-radius: 12px;
 
-    background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
 
     text-align: center;
-    margin-bottom: 60px;
 }
 
 .about-content h1 {
-    font-size: 2.6rem;
-    margin-bottom: 22px;
+    font-size: 2.4rem;
+    margin-bottom: 20px;
     color: var(--text-primary);
-    font-weight: 700;
 }
 
 .about-content p {
-    font-size: 1.2rem;
-    line-height: 1.8;
-    margin-bottom: 26px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 22px;
     text-align: justify;
     color: var(--text-secondary);
 }
 
 .about-section-title {
-    font-size: 2rem;
-    margin-top: 40px;
-    margin-bottom: 18px;
+    font-size: 1.7rem;
+    margin-top: 35px;
+    margin-bottom: 14px;
     color: var(--text-primary);
-    font-weight: 600;
-    text-align: center;
 }
 
-/* List of creators */
 .about-content ul {
     list-style: none;
     padding: 0;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
 }
 
 .about-content li {
-    margin: 12px 0;
-    font-size: 1.15rem;
+    margin: 8px 0;
+    font-size: 1.05rem;
     color: var(--text-primary);
 }
 
 .about-content a {
     color: var(--text-accent);
-    font-weight: 500;
+    text-decoration: none;
 }
 
 .about-content a:hover {
     text-decoration: underline;
-}
-
-.about-page {
-    padding-bottom: 120px;
 }

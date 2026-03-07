@@ -63,7 +63,13 @@ function ReviewMode() {
 
   const proceedToMode = () => {
     if (selectedFolderIndices.length === 0) return;
-    setStep(1);
+    try {
+      sessionStorage.setItem("reviewFolderIndices", JSON.stringify(selectedFolderIndices));
+    } catch {}
+    const userData = localStorage.getItem("user");
+    const isLoggedIn = Boolean(userData);
+    if (isLoggedIn) navigate("/app/review/swipe");
+    else navigate("/review/swipe");
   };
 
   const handleModeSelect = (mode) => {

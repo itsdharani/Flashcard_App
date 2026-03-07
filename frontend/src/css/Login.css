@@ -1,16 +1,13 @@
-
 .login-page-container {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  background: radial-gradient(circle at top left, #05091e, #0f172a 70%);
+  background: var(--background);
   position: relative;
   overflow: hidden;
   padding: 1rem;
 }
-
 
 .enhanced-bg {
   position: absolute;
@@ -23,11 +20,11 @@
 
 .floating-card {
   position: absolute;
-  width: 100px;
-  height: 65px;
+  width: 80px;
+  height: 52px;
   transform-style: preserve-3d;
   animation: floatInSpace linear infinite;
-  cursor: default;
+  opacity: 0.35;
 }
 
 .floating-card .card-front,
@@ -36,71 +33,46 @@
   width: 100%;
   height: 100%;
   backface-visibility: hidden;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--card-color) 40%, transparent);
+  border-radius: 8px;
+  border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--card-color);
-  background: color-mix(in srgb, var(--card-color) 10%, transparent);
-  box-shadow: 0 0 15px color-mix(in srgb, var(--card-color) 25%, transparent);
-  transition: background 0.3s;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  background: var(--side-bar);
 }
 
 .floating-card .card-back {
   transform: rotateY(180deg);
-  background: color-mix(in srgb, var(--card-color) 25%, #05091e);
-  color: white;
 }
 
 @keyframes floatInSpace {
-  0% {
-    transform: translate3d(0, 120vh, 0) rotateX(0deg) rotateY(0deg);
-    opacity: 0;
-  }
-  25% {
-    opacity: 0.7;
-  }
-  50% {
-    transform: translate3d(20vw, 0, 60px) rotateX(180deg) rotateY(180deg);
-    opacity: 1;
-  }
-  75% {
-    transform: translate3d(-15vw, -50vh, -80px) rotateX(270deg) rotateY(360deg);
-  }
-  100% {
-    transform: translate3d(0, -120vh, 0) rotateX(360deg) rotateY(720deg);
-    opacity: 0;
-  }
+  0%   { transform: translate3d(0, 110vh, 0) rotateX(0deg) rotateY(0deg); opacity: 0; }
+  15%  { opacity: 0.35; }
+  85%  { opacity: 0.35; }
+  100% { transform: translate3d(0, -110vh, 0) rotateX(180deg) rotateY(180deg); opacity: 0; }
 }
-
 
 .login-card {
-  background-color: rgba(5, 9, 30, 0.9);
+  background: var(--side-bar);
   padding: 2.5rem;
-  max-width: 28rem;
+  max-width: 26rem;
   width: 100%;
-  border-radius: 1rem;
-  border: 1px solid rgba(34, 211, 238, 0.2);
-  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6),
-              0 0 15px rgba(34, 211, 238, 0.15);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
   z-index: 1;
-  transition: all 0.3s ease-in-out;
-}
-
-.login-card:hover {
-  transform: scale(1.02);
-  box-shadow: 0 25px 50px rgba(34, 211, 238, 0.25);
 }
 
 .login-title {
-  font-size: 2rem;
-  font-weight: 800;
-  color: white;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
   text-align: center;
   margin-bottom: 2rem;
+  letter-spacing: -0.3px;
 }
 
 .input-group {
@@ -113,58 +85,65 @@
   top: 50%;
   left: 12px;
   transform: translateY(-50%);
-  color: #9ca3af;
+  color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 .input-field {
   width: 100%;
   padding: 0.75rem 0.75rem 0.75rem 2.5rem;
-  border: 1px solid #181a1b;
-  border-radius: 0.5rem;
-  background-color: #181a1b;
-  color: white;
-  transition: 0.2s;
-}
-
-.input-field:focus {
-  border-color: #22d3ee;
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
   outline: none;
 }
 
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+.input-field:focus {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 3px var(--item-selected-bg);
+}
+
 .submit-button {
-  margin-top: 1rem;
-  padding: 0.75rem;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.8rem;
   font-weight: 600;
-  color: white;
-  background-color: #05091e;
-  border-radius: 0.5rem;
-  border: 2px solid #4b5563;
+  font-size: 0.95rem;
+  color: var(--button-text);
+  background: var(--button-bg);
+  border-radius: 10px;
+  border: none;
   cursor: pointer;
-  text-transform: uppercase;
-  transition: 0.3s;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
 .submit-button:hover {
-  background-color: #1f2937;
-  color: #22d3ee;
-  border-color: #22d3ee;
-  transform: translateY(-2px);
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
 
 .signup-text {
   text-align: center;
-  margin-top: 2rem;
-  color: #9ca3af !important;
+  margin-top: 1.5rem;
+  color: var(--text-secondary) !important;
   font-size: 0.875rem !important;
 }
 
-.signup-link {
-  color: #22d3ee;
-  margin-left: 4px;
+.signup-text a {
+  color: var(--text-accent);
   text-decoration: none;
+  font-weight: 500;
+  margin-left: 4px;
 }
 
-.signup-link:hover {
+.signup-text a:hover {
   text-decoration: underline;
 }

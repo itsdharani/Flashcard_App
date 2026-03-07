@@ -32,7 +32,6 @@ function Demo() {
                                 href="/login"
                                 className="btn-link secondary"
                                 onClick={(e) => {
-                                    // Force a full navigation to /login in case a router or overlay is intercepting clicks
                                     e.preventDefault();
                                     window.location.assign('/login');
                                 }}

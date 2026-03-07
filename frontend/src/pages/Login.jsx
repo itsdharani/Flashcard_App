@@ -3,43 +3,30 @@ import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/Login.css";
 
-const NUM_CARDS = 25;
-
 const Login = ({ onLoginSuccess }) => {
     const navigate = useNavigate();
 
-    
     const [formData, setFormData] = useState({
         email: "",
         password: "",
     });
 
-    // Handle input change
     const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
+        setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    // Submit login
     const handleSubmit = async (e) => {
         e.preventDefault();
-
         const { email, password } = formData;
-
         try {
             const res = await fetch("http://localhost:5000/api/users/login", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, password }),
             });
-
             const data = await res.json();
-            console.log("Login Response:", data);
-
-                if (res.ok) {
-                localStorage.setItem("user", JSON.stringify(data.user)); // SAVE USER
+            if (res.ok) {
+                localStorage.setItem("user", JSON.stringify(data.user));
                 if (onLoginSuccess) onLoginSuccess();
                 navigate("/app/my");
             } else {
@@ -50,42 +37,8 @@ const Login = ({ onLoginSuccess }) => {
         }
     };
 
-    const colors = ["#22d3ee", "#a78bfa", "#f472b6", "#34d399", "#facc15"];
-
-    const renderFlashcards = () =>
-        Array.from({ length: NUM_CARDS }, (_, i) => {
-            const left = Math.random() * 100 + "%";
-            const top = Math.random() * 100 + "%";
-            const duration = 20 + Math.random() * 15 + "s";
-            const delay = Math.random() * 5 + "s";
-            const rotateX = Math.random() * 360;
-            const rotateY = Math.random() * 360;
-            const depth = Math.random() * 200 - 100;
-            const color = colors[Math.floor(Math.random() * colors.length)];
-
-            return (
-                <div
-                    key={i}
-                    className="floating-card"
-                    style={{
-                        left,
-                        top,
-                        animationDuration: duration,
-                        animationDelay: delay,
-                        transform: `translateZ(${depth}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-                        "--card-color": color,
-                    }}
-                >
-                    <div className="card-front">Q?</div>
-                    <div className="card-back">A.</div>
-                </div>
-            );
-        });
-
     return (
         <div className="login-page-container">
-            <div className="enhanced-bg">{renderFlashcards()}</div>
-
             <motion.div
                 className="login-card"
                 initial={{ opacity: 0, y: 25 }}

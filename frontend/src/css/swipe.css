@@ -1,87 +1,72 @@
 @import url("../Variables.css");
 
 .review-container {
-  max-width: 900px;
-  margin: 18px auto;
-  padding: 12px;
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 1.5rem;
   text-align: center;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   background: none;
-  border-radius: 18px;
-  box-shadow: 0 2px 24px rgba(180,140,255,0.08);
+  border-radius: 12px;
   display: block;
-  cursor: pointer;
+  cursor: default;
   user-select: none;
   position: relative;
-  transition: transform 300ms cubic-bezier(.2,.9,.3,1), box-shadow 200ms;
-  transform-origin: center;
-  overflow: hidden;
 }
+
 
 .card-counter-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 18px;
-  font-size: 18px;
-  font-weight: 500;
-  color: #6c3fa7;
+  margin-bottom: 1.5rem;
   background: none;
 }
 
-.timer {
+.card-count,
+.timer,
+.pause-indicator {
+  font-size: 0.85rem;
   font-weight: 600;
-  background: #f3eaff;
-  padding: 8px 18px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(180,140,255,0.07);
-}
-
-.card-count {
-  background: #f3eaff;
-  padding: 8px 18px;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(180,140,255,0.07);
+  color: var(--text-secondary);
+  background: var(--card-front);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 8px;
+  letter-spacing: 0.01em;
 }
 
 
 .review-card-wrapper {
-  height: 320px;
+  height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
   perspective: 1200px;
-  margin-bottom: 24px;
-  position: relative;
+  margin-bottom: 1.5rem;
   background: none;
 }
-
 
 .review-card {
-  width: 540px;
+  width: 500px;
   max-width: 92%;
-  height: 280px;
+  height: 270px;
   background: none;
-  border-radius: 18px;
-  box-shadow: 0 8px 32px rgba(180,140,255,0.13);
+  border-radius: 24px;
+  cursor: pointer;
+  opacity: 0.8;
 }
-.review-card.modern {
-  background:none;
- 
-
-}
-
 
 .review-card-inner {
   width: 100%;
   height: 100%;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 600ms;
-  background:none;
+  transition: transform 500ms ease;
+  background: none;
 }
 
-.review-card-front, .review-card-back {
+.review-card-front,
+.review-card-back {
   position: absolute;
   width: 100%;
   height: 100%;
@@ -89,17 +74,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 22px;
+  padding: 2rem;
   box-sizing: border-box;
-  font-size: 20px;
-  border-radius: 18px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
 }
-
 
 .review-card-front {
   background: var(--card-front);
 }
-
 
 .review-card-back {
   transform: rotateX(180deg);
@@ -107,182 +90,197 @@
 }
 
 .card-question {
-  font-size: 24px;
+  font-size: 1.3rem;
   font-weight: 600;
-  color: #6c3fa7;
-  text-shadow: 0 1px 0 #f3eaff;
+  color: var(--card-front-text);
+  line-height: 1.5;
 }
+
 .card-answer {
-  font-size: 22px;
+  font-size: 1.2rem;
   font-weight: 500;
   color: var(--card-back-text);
+  line-height: 1.5;
 }
 
 .review-card.flipped .review-card-inner {
   transform: rotateX(180deg);
 }
 
-
 .review-card.out-left {
-  transform: translateX(-120%) rotate(-12deg);
+  transform: translateX(-130%) rotate(-10deg);
   opacity: 0;
-  transition: transform 420ms cubic-bezier(.2,.9,.3,1), opacity 420ms;
-}
-.review-card.out-right {
-  transform: translateX(120%) rotate(12deg);
-  opacity: 0;
-  transition: transform 420ms cubic-bezier(.2,.9,.3,1), opacity 420ms;
+  transition: transform 400ms ease, opacity 400ms ease;
 }
 
+.review-card.out-right {
+  transform: translateX(130%) rotate(10deg);
+  opacity: 0;
+  transition: transform 400ms ease, opacity 400ms ease;
+}
 
 .review-controls {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  margin-bottom: 8px;
-  background:none;
-  padding: 30px;
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+  background: none;
+  padding: 1rem 0;
 }
 
 .modern-controls .control-btn {
-  width: 60px;           
-  height: 60px;          
-  border-radius: 14px;
-  border: none;
-  background: var(--button-bg);
-  color: var(--button-text);
-  font-size: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card-front);
+  color: var(--text-primary);
+  font-size: 0.85rem;
   font-weight: 600;
-  box-shadow: 0 2px 8px rgba(180,140,255,0.07);
   cursor: pointer;
-  display: flex;         
-  align-items: center;   
+  display: flex;
+  align-items: center;
   justify-content: center;
-  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
-  width: 50px;         
-  height: 50px;   
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
 .modern-controls .control-btn:hover {
-  transform: scale(1.05);
+  transform: scale(1.06);
+  border-color: var(--text-accent);
 }
 
 .modern-controls .control-btn.wrong {
-  background: linear-gradient(90deg, #ffeaea94 60%, #ffe6f3 100%);
-  color: #c43c3c;
+  background: var(--card-front);
+  color: #b45252;
+  border-color: rgba(180, 82, 82, 0.25);
+}
 
+.modern-controls .control-btn.wrong:hover {
+  border-color: #b45252;
 }
 
 .modern-controls .control-btn.right {
-  background: linear-gradient(90deg, #eaffea 60%, #e6fff3 100%);
-  color: #3ca45c;  
+  background: var(--card-front);
+  color: #3a8a58;
+  border-color: rgba(58, 138, 88, 0.25);
+}
+
+.modern-controls .control-btn.right:hover {
+  border-color: #3a8a58;
 }
 
 .modern-controls .control-btn.pause {
   background: var(--button-bg);
   color: var(--button-text);
-  font-size: 20px; 
-
+  border: none;
 }
+
 .modern-controls .control-btn.previous,
 .modern-controls .control-btn.next {
-  font-size: 18px; 
+  font-size: 0.8rem;
+  background: var(--card-front);
+  color: var(--text-secondary);
+}
+
+
+
+.review-meta-controls {
   display: flex;
-  align-items: center;
   justify-content: center;
-  border-radius: 12px;
+  gap: 0.75rem;
+  background: transparent;
+  margin-top: 0.5rem;
+}
+
+.end-btn,
+.start-over-btn {
+  padding: 0.5rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  margin: 0;
+}
+
+.end-btn:hover,
+.start-over-btn:hover {
+  border-color: var(--text-accent);
+  color: var(--text-accent);
+}
+
+/* ── Start / Completed Screens ── */
+.start-screen,
+.completed-screen {
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4rem 0;
+  gap: 1.5rem;
+}
+
+.sentence {
+  color: var(--text-primary);
+  font-size: 1.4rem;
+  font-weight: 500;
+  padding: 0;
+  margin: 0;
+}
+
+.start-btn {
+  padding: 0.7rem 2rem;
+  border-radius: 8px;
+  border: none;
   background: var(--button-bg);
   color: var(--button-text);
-  box-shadow: 0 2px 6px rgba(180,140,255,0.05);
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.tip {
-  margin-top: 50px;
-  background:none;
+.start-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.completed-screen h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.completed-screen p {
+  font-size: 1.1rem;
   color: var(--text-secondary);
-  opacity: 0.5;
+  margin: 0;
 }
 
-.completed-screen
-{
+.completed-buttons {
   background: none;
 }
-.completed-screen h2
-{
-   font-size: 3rem;
-   background:none;
-   padding: 80px;
-   color:var(--text-primary);
-}
-.completed-screen p
-{
-  font-size: 2rem;
-  color:var(--text-secondary);
 
+
+.tip {
+  margin-top: 2rem;
+  background: none;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  opacity: 0.7;
 }
 
-.completed-buttons
-{
-  background:none;
-}
+
 @media (max-width: 520px) {
   .review-card { height: 220px; }
   .review-card-wrapper { height: 260px; }
-  .card-question { font-size: 20px; }
-  .card-answer { font-size: 18px; }
-  .modern-controls .control-btn {
-    padding: 10px 16px;
-    font-size: 16px;
-  }
-}
-
-.sentence
-{
-  color: var(--text-primary);
-  margin-bottom: 1.8rem ;
-  font-size: 2rem ;
-  font-weight: 500 ;
-  padding: 70px;
-}
-
-.end-btn{
-  padding: 12px 22px;
-  border-radius: 8px;
-  border: none;
-  background:#1f2937;
-  color: var(--button-text);
-  font-size: 18px;
-  font-weight: 500;
-  box-shadow: 0 2px 8px rgba(180,140,255,0.07);
-  cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s;
-}
-
-.end-btn:hover
-{
-  background: #02073e;
-}
-
-.start-over-btn{
-  padding: 12px 22px;
-  border-radius: 8px;
-  border: none;
-  margin: 18px;
-  background:#1f2937;
-  color: var(--button-text);
-  font-size: 18px;
-  font-weight: 500;
-  box-shadow: 0 2px 8px rgba(180,140,255,0.07);
-  cursor: pointer;
-  transition: background 0.2s, box-shadow 0.2s;
-}
-.start-over-btn:hover{
-  background: #02073e;
-}
-
-.review-meta-controls{
-  background: transparent;
+  .card-question { font-size: 1.1rem; }
+  .card-answer { font-size: 1rem; }
+  .modern-controls .control-btn { width: 42px; height: 42px; }
 }

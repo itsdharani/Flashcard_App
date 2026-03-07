@@ -1,195 +1,161 @@
 @import url("../Variables.css");
 
-.not-memorized-container {
-    max-width: 800px;
+.nm-container {
+    max-width: 900px;
     margin: 0 auto;
     padding: 2rem;
     min-height: 100vh;
     background: none;
 }
 
-.not-memorized-header {
+
+.nm-header {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
-    margin-bottom: 2rem;
-    padding-bottom: 1rem;
-    border-bottom: 2px solid var(--border-color);
-    background:none;
-}
-
-.not-memorized-header h2 {
-    color: var(--text-secondary);
-    font-size: 2rem;
-    margin: 0;
+    margin-bottom: 1.75rem;
     background: none;
 }
 
-.clear-all-btn {
-    padding: 0.8rem 1.5rem;
-    border: none;
+.nm-clear-btn {
+    padding: 0.45rem 1rem;
     border-radius: 8px;
-    background: linear-gradient(135deg, #dc2626, #b91c1c);
-    color: white;
-    font-weight: 600;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
-    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+    transition: border-color 0.15s ease, color 0.15s ease;
 }
 
-.clear-all-btn:hover {
-    background: linear-gradient(135deg, #b91c1c, #991b1b);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
+.nm-clear-btn:hover {
+    border-color: #b45252;
+    color: #b45252;
 }
 
-.not-memorized-list {
+
+.nm-grid {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 1.5rem;
-    background: none;
-}
-
-.not-memorized-card {
-    background: var(--card-back);
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    transition: all 0.3s ease;
-    border: 1px solid var(--border-color);
-}
-
-.not-memorized-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-
-.card-content {
-    flex: 1;
-    background: none;
-}
-
-.card-question {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--card-front-text) !important;
-    margin-bottom: 1rem;
-    line-height: 1.5;
+    justify-content: center;
     background: none;
 }
 
 
-
-.card-answer {
-    font-size: 1rem;
-    color: var(--card-front-text) !important;
-    line-height: 1.5;
+.flip-card {
     background: none;
-}
-
-
-
-.delete-card-btn {
-    background: none;
-    border: none;
-    font-size: 1.5rem;
+    width: 400px;
+    height: 240px;
+    perspective: 1200px;
     cursor: pointer;
-    padding: 0.5rem;
+    transition: transform 0.3s ease;
+    flex-shrink: 0;
+}
+
+.flip-card:hover {
+    transform: scale(1.02);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .flip-card:hover .flip-card-inner {
+        transform: rotateX(180deg);
+    }
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateX(180deg);
+}
+
+.flip-card-inner {
+    background: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.05rem;
+    padding: 1.25rem;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.flip-card-front {
+    background: var(--card-front);
+    font-weight: 600;
+    color: var(--card-front-text);
+}
+
+.flip-card-back {
+    background: var(--card-back);
+    transform: rotateX(180deg);
+    color: var(--card-back-text);
+}
+
+
+.nm-folder-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    position: absolute;
+    top: 12px;
+    left: 14px;
+}
+
+
+.nm-delete-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: 1px solid transparent;
     border-radius: 6px;
-    transition: all 0.3s ease;
-    opacity: 0.7;
+    padding: 4px 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    z-index: 10;
 }
 
-.delete-card-btn:hover {
-    opacity: 1;
-    transform: scale(1.2);
-    background: rgba(220, 38, 38, 0.1);
+.nm-delete-btn:hover {
+    border-color: #b45252;
+    color: #b45252;
+    background: rgba(180, 82, 82, 0.06);
 }
 
-/* Empty state styling */
-.not-memorized-container > p {
+
+.nm-empty {
     text-align: center;
     color: var(--text-secondary);
-    font-size: 1.2rem;
+    font-size: 1rem;
     margin-top: 3rem;
     background: none;
 }
 
-/* Responsive design */
 @media (max-width: 768px) {
-    .not-memorized-container {
-        padding: 1rem;
-    }
-    
-    .not-memorized-header {
-        flex-direction: column;
-        gap: 1rem;
-        align-items: flex-start;
-    }
-    
-    .not-memorized-header h2 {
-        font-size: 1.5rem;
-    }
-    
-    .not-memorized-card {
-        flex-direction: column;
-        gap: 1rem;
-    }
-    
-    .delete-card-btn {
-        align-self: flex-end;
-    }
+    .nm-container { padding: 1rem; }
+    .flip-card { width: 320px; height: 200px; }
 }
 
 @media (max-width: 480px) {
-    .not-memorized-header h2 {
-        font-size: 1.3rem;
-    }
-    
-    .card-question {
-        font-size: 1rem;
-    }
-    
-    .card-answer {
-        font-size: 0.9rem;
-    }
-    
-    .clear-all-btn {
-        padding: 0.6rem 1.2rem;
-        font-size: 0.9rem;
-    }
-}
-
-/* Animation for when cards are added */
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateX(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.not-memorized-card {
-    animation: slideIn 0.3s ease-out;
-}
-
-/* Loading state */
-.not-memorized-container.loading {
-    opacity: 0.7;
-    pointer-events: none;
-}
-
-.card-folder
-{
-    background:none;
-    border-radius: 1px;
-    color:var(--text-secondary);
-    opacity: 0.5;
+    .flip-card { width: 280px; height: 180px; }
 }

@@ -3,7 +3,7 @@ import "../css/swipe.css";
 import { useOutletContext } from "react-router-dom";
 import { VscTriangleLeft, VscTriangleRight } from "react-icons/vsc";
 import { RxCross2 } from "react-icons/rx";
-import { VscCheck } from "react-icons/vsc";
+import { GiCheckMark } from "react-icons/gi";
 const API = "http://localhost:5000/api";
 
 function Swipe() {
@@ -327,7 +327,7 @@ function Swipe() {
 						}}>prev </button>
 						
 						<button className="control-btn wrong" onClick={handleWrong}>
-							<span></span> <RxCross2 size={30}/>
+							 <RxCross2 size={30}/>
 						</button>
 						
 						<button className="control-btn pause" onClick={togglePause}>
@@ -335,7 +335,7 @@ function Swipe() {
 						</button>
 						
 						<button className="control-btn right" onClick={handleRight}>
-							<span></span> <VscCheck size={30} />
+							 <GiCheckMark size={30}/>
 						</button>
 						
 						<button className="control-btn next" onClick={() => { 

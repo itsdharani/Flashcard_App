@@ -9,56 +9,56 @@ function NotMemorized() {
     const outletContext = useOutletContext();
     const setPageTitle = outletContext?.setPageTitle || (() => {});
 
-    useEffect(() => {
-        setPageTitle("Not memorized");
-    }, [setPageTitle]);
+    useEffect(() => { setPageTitle("Not Memorized"); }, [setPageTitle]);
 
     const [user, setUser] = useState(null);
     const [notMemorizedCards, setNotMemorizedCards] = useState([]);
+    const [flippedIndices, setFlippedIndices] = useState([]);
 
     useEffect(() => {
         const userData = localStorage.getItem("user");
-        if (userData) {
-            setUser(JSON.parse(userData));
-        }
+        if (userData) setUser(JSON.parse(userData));
     }, []);
 
     useEffect(() => {
         if (!user?._id) return;
-        
-        async function loadNotMemorizedCards() {
+        async function loadCards() {
             try {
                 const res = await fetch(`${API}/flashcards/not-memorized/${user._id}`);
-                if (!res.ok) throw new Error('Failed to fetch cards');
+                if (!res.ok) throw new Error("Failed to fetch");
                 const data = await res.json();
                 setNotMemorizedCards(data);
             } catch (err) {
-                console.error("Error loading not memorized cards:", err);
+                console.error("Error loading cards:", err);
             }
         }
-        loadNotMemorizedCards();
+        loadCards();
     }, [user?._id]);
 
-    const deleteCard = async (card, index) => {
+    const toggleFlip = (index) => {
+        setFlippedIndices(prev =>
+            prev.includes(index) ? prev.filter(i => i !== index) : [...prev, index]
+        );
+    };
+
+    const deleteCard = async (e, card, index) => {
+        e.stopPropagation();
         try {
-            const response = await fetch(`${API}/flashcards/status`, {
+            const res = await fetch(`${API}/flashcards/status`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
                     userId: user._id,
-                    folderIndex: card.folderIndex, 
-                    cardIndex: card.cardIndex, 
+                    folderIndex: card.folderIndex,
+                    cardIndex: card.cardIndex,
                     status: "new",
                 }),
             });
-
-            if (!response.ok) {
-                throw new Error('Failed to update card status');
-            }
-
+            if (!res.ok) throw new Error("Failed to update");
             const updated = [...notMemorizedCards];
             updated.splice(index, 1);
             setNotMemorizedCards(updated);
+            setFlippedIndices(prev => prev.filter(i => i !== index).map(i => i > index ? i - 1 : i));
         } catch (err) {
             console.error("Error updating status", err);
         }
@@ -66,72 +66,73 @@ function NotMemorized() {
 
     const clearAllCards = async () => {
         if (!window.confirm("Clear ALL not memorized cards?")) return;
-
         try {
-            const updatePromises = notMemorizedCards.map(card => 
+            await Promise.all(notMemorizedCards.map(card =>
                 fetch(`${API}/flashcards/status`, {
                     method: "PUT",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        userId: user._id, // NEW
+                        userId: user._id,
                         folderIndex: card.folderIndex,
                         cardIndex: card.cardIndex,
                         status: "new",
                     }),
                 })
-            );
-
-            await Promise.all(updatePromises);
+            ));
             setNotMemorizedCards([]);
+            setFlippedIndices([]);
         } catch (err) {
             console.error("Error clearing all", err);
         }
     };
 
-    // If not logged in, show a friendly message instead of a perpetual loading state.
-    if (!user) {
-        return (
-            <div className="not-memorized-container">
-                <p>No cards marked as not memorized yet.</p>
-                <p>Create flashcards in "My Flashcards" to see them here.</p>
-            </div>
-        );
-    }
+    if (!user) return (
+        <div className="nm-container">
+            <p className="nm-empty">Please log in to view cards.</p>
+        </div>
+    );
 
     return (
-        <div className="not-memorized-container">
-            <div className="not-memorized-header">
+        <div className="nm-container">
+            <div className="nm-header">
                 {notMemorizedCards.length > 0 && (
-                    <button className="clear-all-btn" onClick={clearAllCards}>
-                        Clear All
-                    </button>
+                    <button className="nm-clear-btn" onClick={clearAllCards}>Clear All</button>
                 )}
             </div>
 
             {notMemorizedCards.length === 0 ? (
-                <p>No cards marked as not memorized yet.</p>
+                <p className="nm-empty">No cards marked as not memorized yet.</p>
             ) : (
-                <div className="not-memorized-list">
+                <div className="nm-grid">
                     {notMemorizedCards.map((card, index) => (
-                        <div key={`${card.folderIndex}-${card.cardIndex}`} className="not-memorized-card">
-                            <div className="card-content">
-                                <div className="card-folder">
-                                    <strong>Folder:</strong> {card.folderName}
+                        <div
+                            key={`${card.folderIndex}-${card.cardIndex}`}
+                            className={`flip-card ${flippedIndices.includes(index) ? "flipped" : ""}`}
+                            onClick={() => toggleFlip(index)}
+                        >
+                            <div className="flip-card-inner">
+                                <div className="flip-card-front">
+                                    <span className="nm-folder-tag">{card.folderName}</span>
+                                    <button
+                                        className="nm-delete-btn"
+                                        onClick={(e) => deleteCard(e, card, index)}
+                                        title="Remove from not memorized"
+                                    >
+                                        <MdDelete size={16} />
+                                    </button>
+                                    <p>{card.question}</p>
                                 </div>
-                                <div className="card-question">
-                                    <strong>Q:</strong> {card.question}
-                                </div>
-                                <div className="card-answer">
-                                    <strong>A:</strong> {card.answer}
+                                <div className="flip-card-back">
+                                    <button
+                                        className="nm-delete-btn"
+                                        onClick={(e) => deleteCard(e, card, index)}
+                                        title="Remove from not memorized"
+                                    >
+                                        <MdDelete size={16} />
+                                    </button>
+                                    <p>{card.answer}</p>
                                 </div>
                             </div>
-
-                            <button
-                                className="delete-card-btn"
-                                onClick={() => deleteCard(card, index)}
-                            >
-                                <MdDelete />
-                            </button>
                         </div>
                     ))}
                 </div>

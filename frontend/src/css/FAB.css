@@ -8,7 +8,6 @@
     display: flex;
     align-items: center;
     gap: 1rem;
-    transition: transform 0.35s ease;
     background: none;
     flex-direction: row-reverse;
 }
@@ -39,11 +38,9 @@
     display: flex;
     flex-direction: row;
     gap: 0.8rem;
-
     position: fixed;
-    right: 100px;          /* push menu to the LEFT of main FAB */
-    bottom: 20px;         /* SAME bottom as .fab-main */
-
+    right: 90px;
+    bottom: 22px;
     opacity: 0;
     pointer-events: none;
     transform: translateX(-20px);
@@ -62,8 +59,9 @@
     width: 45px;
     height: 45px;
     border-radius: 50%;
-    background: #333;
-    color: white;
+    background: var(--side-bar);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -78,12 +76,12 @@
 
 .fab-tooltip {
     position: absolute;
-    top: -25px;
+    top: -28px;
     left: 50%;
     transform: translateX(-50%);
-    background: black;
-    color: white;
-    padding: 2px 6px;
+    background: var(--text-primary);
+    color: var(--background);
+    padding: 2px 8px;
     border-radius: 6px;
     font-size: 0.7rem;
     white-space: nowrap;
@@ -97,55 +95,82 @@
 }
 
 .fab-back {
-  position: fixed; 
-  left: 20px;
-  bottom: 20px;
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: var(--button-bg);
-  color: var(--button-text);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  transition: transform 0.3s ease, background 0.3s ease;
-  z-index: 40;
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--button-bg);
+    color: var(--button-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: transform 0.3s ease;
+    z-index: 40;
 }
 
 .fab-back:hover {
-  transform: scale(1.07);
+    transform: scale(1.07);
 }
 
+/* Download sits just above the back button on the left */
+.fab-download {
+    position: fixed;
+    left: 20px;
+    bottom: 88px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--side-bar);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease;
+    z-index: 40;
+}
+
+.fab-download:hover {
+    transform: scale(1.07);
+}
 
 @media (max-width: 768px) {
+    .fab-main {
+        width: 50px;
+        height: 50px;
+    }
 
-  .fab-main {
-    width: 50px;
-    height: 50px;
-  }
+    .fab-menu {
+        flex-direction: column;
+        right: 20px;
+        bottom: 80px;
+        transform: translateY(20px);
+    }
 
-  .fab-menu {
-    flex-direction: column;  
-    right: 20px;             
-    bottom: 90px;            
-    transform: translateY(20px);
-  }
+    .fab-wrapper.open .fab-menu {
+        transform: translateY(0);
+    }
 
-  .fab-wrapper.open .fab-menu {
-    transform: translateY(0);
-  }
+    .fab-tooltip {
+        left: auto;
+        right: 110%;
+        top: 50%;
+        transform: translateY(-50%);
+    }
 
-  .fab-tooltip {
-    left: auto;
-    right: 110%;
-    top: 50%;
-    transform: translateY(-50%);
-  }
+    .fab-back,
+    .fab-download {
+        width: 50px;
+        height: 50px;
+    }
 
-  .fab-back {
-    width: 50px;
-    height: 50px;
-  }
+    .fab-download {
+        bottom: 82px;
+    }
 }
