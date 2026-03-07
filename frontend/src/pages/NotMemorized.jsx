@@ -88,8 +88,14 @@ function NotMemorized() {
         }
     };
 
+    // If not logged in, show a friendly message instead of a perpetual loading state.
     if (!user) {
-        return <p>Loading...</p>;
+        return (
+            <div className="not-memorized-container">
+                <p>No cards marked as not memorized yet.</p>
+                <p>Create flashcards in "My Flashcards" to see them here.</p>
+            </div>
+        );
     }
 
     return (

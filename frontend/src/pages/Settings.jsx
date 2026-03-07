@@ -164,7 +164,12 @@ function Settings() {
 
     
     if (!user) {
-        return <h2 className="settings-title">Loading...</h2>;
+        return (
+            <div className="settings-container">
+                <h2 className="settings-title">Settings</h2>
+                <p>Please log in to view or change account settings.</p>
+            </div>
+        );
     }
 
     return (

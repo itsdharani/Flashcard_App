@@ -38,8 +38,6 @@ function Swipe() {
 	}, []);
 
 	useEffect(() => {
-		if (!user?._id) return;
-
 		const selectedFolderIndices = (() => {
 			try {
 				const val = sessionStorage.getItem("reviewFolderIndices"); 
@@ -49,31 +47,45 @@ function Swipe() {
 			}
 		})();
 
-		async function loadCards() {
-			try {
-				const res = await fetch(`${API}/folders/${user._id}`);
-				const data = await res.json();
+		// If logged in, fetch from API; otherwise pull from local_folders
+		if (user?._id) {
+			async function loadCards() {
+				try {
+					const res = await fetch(`${API}/folders/${user._id}`);
+					const data = await res.json();
 
-				// Filter by folder indices
-				const filtered = data.filter((folder, index) =>
-					selectedFolderIndices.includes(index)
-				);
-				
-				const merged = filtered.flatMap((folder, folderIndex) => 
-					folder.flashcards.map((card, cardIndex) => ({
-						...card,
-						folderIndex: folderIndex, 
-						cardIndex: cardIndex, 
-					}))
-				);
+					const filtered = data.filter((folder, index) =>
+						selectedFolderIndices.includes(index)
+					);
+					
+					const merged = filtered.flatMap((folder, folderIndex) => 
+						folder.flashcards.map((card, cardIndex) => ({
+							...card,
+							folderIndex: folderIndex, 
+							cardIndex: cardIndex, 
+						}))
+					);
 
-				setFlashcards(merged || []);
-			} catch (error) {
-				console.error("Error loading flashcards:", error);
+					setFlashcards(merged || []);
+				} catch (error) {
+					console.error("Error loading flashcards:", error);
+				}
 			}
+			loadCards();
+		} else {
+			// local mode
+			const local = localStorage.getItem('local_folders');
+			const parsed = local ? JSON.parse(local) : [];
+			const filtered = parsed.filter((folder, index) => selectedFolderIndices.includes(index));
+			const merged = filtered.flatMap((folder, folderIndex) => 
+				folder.flashcards?.map((card, cardIndex) => ({
+					...card,
+					folderIndex: folderIndex,
+					cardIndex: cardIndex,
+				})) || []
+			);
+			setFlashcards(merged || []);
 		}
-
-		loadCards();
 	}, [user?._id]);
 
 	useEffect(() => {
@@ -252,14 +264,6 @@ function Swipe() {
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
 	}, [isStarted, isPaused, completed, flashcards, currentIndex]);
-
-	if (!user) {
-		return (
-			<div className="review-container">
-				<p>Loading...</p>
-			</div>
-		);
-	}
 
 	if (flashcards.length === 0) {
 		return (

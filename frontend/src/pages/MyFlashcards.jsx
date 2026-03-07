@@ -15,6 +15,7 @@ const API = "http://localhost:5000/api";
 
 function MyFlashcards() {
   const user = JSON.parse(localStorage.getItem("user"));
+  const isLoggedIn = Boolean(user && user._id);
   
   const [folders, setFolders] = useState([]);
   const [selectedFolder, setSelectedFolder] = useState(null);
@@ -39,17 +40,23 @@ function MyFlashcards() {
   const setPageTitle = outletContext?.setPageTitle || (() => {});
 
   useEffect(() => {
-    if (user?._id) loadFolders();
+    loadFolders();
     setPageTitle("My Flashcards");
-  }, [user?._id]);
+  }, [isLoggedIn]);
 
-  // Load folders
+
   const loadFolders = async () => {
     setLoading(true);
     try {
-      const res = await fetch(`${API}/folders/${user._id}`);
-      const data = await res.json();
-      setFolders(data);
+      if (isLoggedIn) {
+        const res = await fetch(`${API}/folders/${user._id}`);
+        const data = await res.json();
+        setFolders(data);
+      } else {
+        const local = localStorage.getItem("local_folders");
+        const parsed = local ? JSON.parse(local) : [];
+        setFolders(parsed);
+      }
     } catch (err) {
       console.error("Error loading folders", err);
     }
@@ -79,13 +86,19 @@ function MyFlashcards() {
     }
 
     try {
-      await fetch(`${API}/folders/create`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ userId: user._id, name }),
-      });
+      if (isLoggedIn) {
+        await fetch(`${API}/folders/create`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ userId: user._id, name }),
+        });
+        await loadFolders();
+      } else {
+        const newFolders = [...folders, { name, flashcards: [] }];
+        setFolders(newFolders);
+        localStorage.setItem("local_folders", JSON.stringify(newFolders));
+      }
 
-      await loadFolders();
       setShowFolderForm(false);
     } catch (err) {
       console.error(err);
@@ -97,14 +110,22 @@ function MyFlashcards() {
     if (!window.confirm("Delete this folder and all its flashcards?")) return;
 
     try {
-      await fetch(`${API}/folders/${user._id}/${index}`, { 
-        method: "DELETE",
-      });
-      await loadFolders();
+      if (isLoggedIn) {
+        await fetch(`${API}/folders/${user._id}/${index}`, {
+          method: "DELETE",
+        });
+        await loadFolders();
+      } else {
+        const newFolders = folders.filter((_, i) => i !== index);
+        setFolders(newFolders);
+        localStorage.setItem("local_folders", JSON.stringify(newFolders));
+      }
+
       setSelectedFolder(null);
       setSelectedFolderIndex(null);
       setPageTitle("My Flashcards");
-    } catch {
+    } catch (err) {
+      console.error(err);
       setError("Error deleting folder");
     }
   };
@@ -129,32 +150,48 @@ function MyFlashcards() {
     }
 
     try {
-      if (editIndex !== null) {
-        await fetch(`${API}/flashcards/update`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            userId: user._id,          
-            folderIndex: selectedFolderIndex,
-            cardIndex: editIndex,     
-            question,
-            answer,
-          }),
-        });
+      if (isLoggedIn) {
+        if (editIndex !== null) {
+          await fetch(`${API}/flashcards/update`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: user._id,
+              folderIndex: selectedFolderIndex,
+              cardIndex: editIndex,
+              question,
+              answer,
+            }),
+          });
+        } else {
+          await fetch(`${API}/flashcards/add`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: user._id,
+              folderIndex: selectedFolderIndex,
+              question,
+              answer,
+            }),
+          });
+        }
+        await refreshSelectedFolder();
       } else {
-        await fetch(`${API}/flashcards/add`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
-            userId: user._id,          
-            folderIndex: selectedFolderIndex,
-            question, 
-            answer 
-          }),
-        });
+        const newFolders = [...folders];
+        const target = newFolders[selectedFolderIndex];
+        if (!target) throw new Error('No folder open');
+
+        if (editIndex !== null) {
+          target.flashcards[editIndex] = { question, answer };
+        } else {
+          target.flashcards.push({ question, answer });
+        }
+
+        setFolders(newFolders);
+        setSelectedFolder(target);
+        localStorage.setItem('local_folders', JSON.stringify(newFolders));
       }
 
-      await refreshSelectedFolder();
       setShowForm(false);
     } catch (err) {
       console.error(err);
@@ -172,16 +209,26 @@ function MyFlashcards() {
 
   const handleDeleteFlashcard = async (index) => {
     try {
-      await fetch(`${API}/flashcards/delete`, {
-        method: "DELETE", 
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ 
-          userId: user._id,           
-          folderIndex: selectedFolderIndex, 
-          cardIndex: index
-        }),
-      });
-      await refreshSelectedFolder();
+      if (isLoggedIn) {
+        await fetch(`${API}/flashcards/delete`, {
+          method: "DELETE",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            userId: user._id,
+            folderIndex: selectedFolderIndex,
+            cardIndex: index,
+          }),
+        });
+        await refreshSelectedFolder();
+      } else {
+        const newFolders = [...folders];
+        const target = newFolders[selectedFolderIndex];
+        if (!target) return;
+        target.flashcards.splice(index, 1);
+        setFolders(newFolders);
+        setSelectedFolder(target);
+        localStorage.setItem('local_folders', JSON.stringify(newFolders));
+      }
     } catch (err) {
       console.error(err);
       setError("Error deleting flashcard");
@@ -189,15 +236,28 @@ function MyFlashcards() {
   };
 
   const refreshSelectedFolder = async () => {
-    const res = await fetch(`${API}/folders/${user._id}`);
-    const updated = await res.json();
-    setFolders(updated);
-    
-    if (selectedFolderIndex !== null && updated[selectedFolderIndex]) {
-      const newSelectedFolder = updated[selectedFolderIndex];
-      setSelectedFolder(newSelectedFolder);
-      setSelectedCards(new Set());
-      setAllSelected(false);
+    if (isLoggedIn) {
+      const res = await fetch(`${API}/folders/${user._id}`);
+      const updated = await res.json();
+      setFolders(updated);
+
+      if (selectedFolderIndex !== null && updated[selectedFolderIndex]) {
+        const newSelectedFolder = updated[selectedFolderIndex];
+        setSelectedFolder(newSelectedFolder);
+        setSelectedCards(new Set());
+        setAllSelected(false);
+      }
+    } else {
+      const local = localStorage.getItem('local_folders');
+      const updated = local ? JSON.parse(local) : [];
+      setFolders(updated);
+
+      if (selectedFolderIndex !== null && updated[selectedFolderIndex]) {
+        const newSelectedFolder = updated[selectedFolderIndex];
+        setSelectedFolder(newSelectedFolder);
+        setSelectedCards(new Set());
+        setAllSelected(false);
+      }
     }
   };
 
@@ -260,25 +320,37 @@ function MyFlashcards() {
           return;
         }
 
-        const res = await fetch(`${API}/flashcards/import`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ 
-            userId: user._id,          
-            folderIndex: selectedFolderIndex, 
-            cards 
-          }),
-        });
+        if (isLoggedIn) {
+          const res = await fetch(`${API}/flashcards/import`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              userId: user._id,
+              folderIndex: selectedFolderIndex,
+              cards,
+            }),
+          });
 
-        const data = await res.json();
-        if (!res.ok) {
-          setError(data.message || "Import failed on server.");
-          return;
+          const data = await res.json();
+          if (!res.ok) {
+            setError(data.message || "Import failed on server.");
+            return;
+          }
+
+          await refreshSelectedFolder();
+          alert(data.message || `Imported ${cards.length} flashcards!`);
+        } else {
+          const newFolders = [...folders];
+          const target = newFolders[selectedFolderIndex];
+          if (!target) throw new Error('Open a folder first');
+          target.flashcards = target.flashcards.concat(cards);
+          setFolders(newFolders);
+          setSelectedFolder(target);
+          localStorage.setItem('local_folders', JSON.stringify(newFolders));
+          alert(`Imported ${cards.length} flashcards locally! (will sync after login)`);
         }
-
-        await refreshSelectedFolder();
-        alert(data.message || `Imported ${cards.length} flashcards!`);
-      } catch {
+      } catch (err) {
+        console.error(err);
         setError("Error importing CSV.");
       } finally {
         event.target.value = "";
@@ -316,7 +388,7 @@ function MyFlashcards() {
     }
     setSelectedCards(newSelected);
     
-    // Update allSelected state
+
     if (newSelected.size === selectedFolder?.flashcards.length) {
       setAllSelected(true);
     } else {
@@ -357,7 +429,7 @@ function MyFlashcards() {
     }
   };
 
-  // Add this useEffect to sync allSelected state
+
   useEffect(() => {
     if (selectedFolder && selectedCards.size === selectedFolder.flashcards.length) {
       setAllSelected(true);

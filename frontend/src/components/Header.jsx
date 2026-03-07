@@ -7,7 +7,7 @@ import { IconContext } from "react-icons";
 function Header({ handleChange, icon: Icon, color1, color2, onCardClick, isLoggedIn, title }) {
     
     const location = useLocation(); 
-    const hideTitle = location.pathname === "/login/home"; 
+    const hideTitle = location.pathname === "/login" || location.pathname === "/login/" || location.pathname === "/"; 
 
     return (
         <div className="header">

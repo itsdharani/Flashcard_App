@@ -43,6 +43,15 @@ function ReviewMode() {
       }
     }
 
+    // If not logged in, load from local storage instead of API
+    if (!user) {
+      const local = localStorage.getItem('local_folders');
+      const parsed = local ? JSON.parse(local) : [];
+      setFolders(parsed);
+      setLoading(false);
+      return;
+    }
+
     loadFolders();
   }, [user]);
 
@@ -59,8 +68,8 @@ function ReviewMode() {
 
   const handleModeSelect = (mode) => {
     sessionStorage.setItem("reviewFolderIndices", JSON.stringify(selectedFolderIndices));
-    if (mode === "swipe") navigate("/login/home/review/swipe");
-    else if (mode === "typing") navigate("/login/home/review/typing");
+  if (mode === "swipe") navigate("/app/review/swipe");
+  else if (mode === "typing") navigate("/app/review/typing");
   };
 
   if (step === 0) {

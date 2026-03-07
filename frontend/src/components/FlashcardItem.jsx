@@ -17,7 +17,6 @@ function FlashcardItem({
       <div
         className={`flip-card ${isFlipped ? "flipped" : ""}`}
         onClick={(e) => {
-          // Only flip if not clicking on checkbox or edit button
           if (!e.target.closest('.checkbox-container') && 
               !e.target.closest('.edit-button-container')) {
             onFlip(index);
@@ -25,7 +24,7 @@ function FlashcardItem({
         }}
       >
         <div className="flip-card-inner">
-          {/* Front side */}
+
           <div className="flip-card-front">
             {selectionMode && (
               <div 
@@ -43,7 +42,6 @@ function FlashcardItem({
               </div>
             )}
             
-            {/* Edit button on front side */}
             {!selectionMode && (
               <button
                 className="edit-button-container"
@@ -60,7 +58,6 @@ function FlashcardItem({
             <p>{card.question}</p>
           </div>
           
-          {/* Back side */}
           <div className="flip-card-back">
             {selectionMode && (
               <div 
@@ -78,7 +75,6 @@ function FlashcardItem({
               </div>
             )}
             
-            {/* Edit button on back side */}
             {!selectionMode && (
               <button
                 className="edit-button-container"

@@ -29,8 +29,6 @@ function Typing() {
 	}, []);
 
 	useEffect(() => {
-		if (!user?._id) return;
-
 		const selectedFolderIndices = (() => { 
 			try {
 				const val = sessionStorage.getItem("reviewFolderIndices"); 
@@ -40,31 +38,45 @@ function Typing() {
 			}
 		})();
 
-		async function loadCards() {
-			try {
-				const res = await fetch(`${API}/folders/${user._id}`);
-				const data = await res.json();
+		// If logged in, load from API, else load from local storage
+		if (user?._id) {
+			async function loadCards() {
+				try {
+					const res = await fetch(`${API}/folders/${user._id}`);
+					const data = await res.json();
 
-				
-				const filtered = data.filter((folder, index) =>
-					selectedFolderIndices.includes(index)
-				);
-				
-				const merged = filtered.flatMap((folder, folderIndex) =>
-					folder.flashcards.map((card, cardIndex) => ({
-						...card,
-						folderIndex: folderIndex, 
-						cardIndex: cardIndex, 
-					}))
-				);
+					const filtered = data.filter((folder, index) =>
+						selectedFolderIndices.includes(index)
+					);
 
-				setFlashcards(merged);
-			} catch (err) {
-				console.error(err);
+					const merged = filtered.flatMap((folder, folderIndex) =>
+						folder.flashcards.map((card, cardIndex) => ({
+							...card,
+							folderIndex: folderIndex, 
+							cardIndex: cardIndex, 
+						}))
+					);
+
+					setFlashcards(merged);
+				} catch (err) {
+					console.error(err);
+				}
 			}
-		}
 
-		loadCards();
+			loadCards();
+		} else {
+			const local = localStorage.getItem('local_folders');
+			const parsed = local ? JSON.parse(local) : [];
+			const filtered = parsed.filter((folder, index) => selectedFolderIndices.includes(index));
+			const merged = filtered.flatMap((folder, folderIndex) =>
+				(folder.flashcards || []).map((card, cardIndex) => ({
+					...card,
+					folderIndex: folderIndex,
+					cardIndex: cardIndex,
+				}))
+			);
+			setFlashcards(merged);
+		}
 	}, [user?._id]);
 
 	useEffect(() => {
@@ -179,7 +191,6 @@ function Typing() {
 		setIsStarted(false);
 	};
 
-	if (!user) return <p>Loading...</p>;
 	if (!flashcards.length) return <p>No flashcards found.</p>;
 
 	const card = flashcards[currentIndex];

@@ -38,10 +38,10 @@ const Login = ({ onLoginSuccess }) => {
             const data = await res.json();
             console.log("Login Response:", data);
 
-            if (res.ok) {
+                if (res.ok) {
                 localStorage.setItem("user", JSON.stringify(data.user)); // SAVE USER
                 if (onLoginSuccess) onLoginSuccess();
-                navigate("/login/home");
+                navigate("/app/my");
             } else {
                 alert(data.message);
             }

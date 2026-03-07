@@ -1,8 +1,15 @@
 import "../css/Demo.css";
-import { Link } from "react-router-dom";
+import { useOutletContext } from "react-router-dom";
+import { useEffect } from "react";
 import FlashcardDemo from "../components/FlashcardDemo.jsx";
 
 function Demo() {
+    const outletContext = useOutletContext();
+    const setPageTitle = outletContext?.setPageTitle || (() => {});
+
+    useEffect(() => {
+        setPageTitle("");
+    }, [setPageTitle]);
     return (
         <div className="demo-container">
             <h2>FLASHCARD MAKER</h2>
@@ -20,8 +27,18 @@ function Demo() {
                         <p>Sign up now to make your own </p>
                         <br></br>
                         <div className="btn-container">
-                            <Link to='/register' className="btn-link primary">Get started</Link>
-                            <Link to='/login' className="btn-link secondary">Login</Link>
+                            <a href="/register" className="btn-link primary">Get started</a>
+                            <a
+                                href="/login"
+                                className="btn-link secondary"
+                                onClick={(e) => {
+                                    // Force a full navigation to /login in case a router or overlay is intercepting clicks
+                                    e.preventDefault();
+                                    window.location.assign('/login');
+                                }}
+                            >
+                                Login
+                            </a>
                         </div>
                     </div>
                 </div>

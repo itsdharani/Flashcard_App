@@ -9,7 +9,8 @@ import NotMemorized from "./pages/NotMemorized.jsx";
 import "../src/css/App.css";
 import Footer from "./components/Footer.jsx";
 import { FaSun, FaMoon } from "react-icons/fa";
-import Home from "./pages/Home.jsx";
+import { Navigate } from "react-router-dom";
+import PublicLayout from "./components/PublicLayout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LoggedInLayout from "./components/LoggedInLayout.jsx";
 import Settings from "./pages/Settings.jsx";
@@ -35,34 +36,32 @@ function App() {
     const handleLoginSuccess = () => {
         setIsLoggedIn(true);
     };
-
     return (
         <div data-theme={isDark ? "dark" : "light"}>
-            <Routes>
-                <Route path="/login" element={null} />
-                <Route path="/register" element={null} />
-                <Route path="/login/*" element={null} />
-
-                <Route
-                    path="*"
-                    element={
-                        <Header
-                            handleChange={() => setIsDark(!isDark)}
-                            icon={isDark ? FaSun : FaMoon}
-                            color1={isDark ? "#fffbc7" : "#283452"}
-                            color2={isDark ? "#8d00b1ff" : "black"}
-                            isLoggedIn={false}
-                            onCardClick={() => {}}
-                            title={""}
-                        />
-                    }
-                />
-            </Routes>
-
             <main className="app-container">
-                <Routes>
-                   
-                    <Route path="/" element={<Demo />} />
+                <Routes>         
+                        {!isLoggedIn ? (
+                            <Route path="/" element={<PublicLayout
+                                iconcolor={isDark ? "white" : "black"}
+                                themeIcon={isDark ? FaSun : FaMoon}
+                                color1={isDark ? "#fffbc7" : "#283452"}
+                                color2={isDark ? "#a5417cff" : "black"}
+                                handleThemeChange={() => setIsDark(!isDark)}
+                                pageTitle={pageTitle}
+                                setPageTitle={setPageTitle}
+                            />}>
+                                <Route index element={<Demo />} />
+                                <Route path="my" element={<MyFlashcards />} />
+                                <Route path="review" element={<ReviewMode />} />
+                                <Route path="review/swipe" element={<Swipe />} />
+                                <Route path="review/typing" element={<Typing />} />
+                                <Route path="not_memorized" element={<NotMemorized />} />
+                                <Route path="settings" element={<Settings />} />
+                                <Route path="about" element={<About />} />
+                            </Route>
+                        ) : (
+                        <Route path="/" element={<Navigate to="/app/my" replace />} />
+                    )}
 
                     
                     <Route path="/login" element={<Login onLoginSuccess={handleLoginSuccess} />} />
@@ -72,7 +71,7 @@ function App() {
 
                     
                     <Route
-                        path="/login/home"
+                        path="/app/*"
                         element={
                             <ProtectedRoute isLoggedIn={isLoggedIn}>
                                 <LoggedInLayout
@@ -87,22 +86,19 @@ function App() {
                             </ProtectedRoute>
                         }
                     >
-                        
-                        <Route index element={<Home />} />
+                        <Route index element={<MyFlashcards />} />
                         <Route path="my" element={<MyFlashcards />} />
-                        
-                       
+
                         <Route path="review" element={<ReviewMode />} />
                         <Route path="review/swipe" element={<Swipe />} />
                         <Route path="review/typing" element={<Typing />} />
-                        
+
                         <Route path="not_memorized" element={<NotMemorized />} />
                         <Route path="settings" element={<Settings />} />
                         <Route path="about" element={<About />} />
                     </Route>
                 </Routes>
             </main>
-
             <Footer />
         </div>
     );

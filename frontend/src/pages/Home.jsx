@@ -17,10 +17,10 @@ function Home() {
             <p className="home-subtitle">your personalized study companion</p>
 
             <div className="home-buttons">
-                <Link to="/login/home/my" className="home-btn">My Flashcards</Link>
-                <Link to="/login/home/not_memorized" className="home-btn">Not Reviewed</Link>
-                <Link to="/login/home/review" className="home-btn">Review Mode</Link>
-                <Link to="/login/home/settings" className="home-btn">Settings</Link>
+                <Link to="/app/my" className="home-btn">My Flashcards</Link>
+                <Link to="/app/not_memorized" className="home-btn">Not Reviewed</Link>
+                <Link to="/app/review" className="home-btn">Review Mode</Link>
+                <Link to="/app/settings" className="home-btn">Settings</Link>
             </div>
         </div>
     );

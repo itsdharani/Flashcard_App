@@ -6,37 +6,37 @@ import { MdOutlinePendingActions } from "react-icons/md";
 export const SidebarData = [
     {
         title: 'Home',
-        path: '/login/home',
+        path: '/',
         icon: <AiIcons.AiFillHome />,
         cName: 'nav-text'
     },
     {
         title: 'My Flash Cards',
-        path: '/login/home/my',
+        path: '/my',
         icon: <AiIcons.AiFillFolder />,
         cName: 'nav-text'
     },
     {
         title: 'Not Memorized',
-        path: '/login/home/not_memorized',
+        path: '/not_memorized',
         icon: <MdOutlinePendingActions />,
         cName: 'nav-text'
     },
     {
         title: 'Review',
-        path: '/login/home/review',
+        path: '/review',
         icon: <MdQuiz />,
         cName: 'nav-text'
     },
     {
         title: 'About',
-        path: '/login/home/about',
+        path: '/about',
         icon: <AiIcons.AiFillInfoCircle />,
         cName: 'nav-text'
     },
     {
         title: 'Settings',
-        path: '/login/home/settings',
+        path: '/settings',
         icon: <AiIcons.AiFillSetting />,
         cName: 'nav-text'
     }
