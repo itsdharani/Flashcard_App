@@ -1,4 +1,4 @@
-import "../css/About.css";
+import "../css/about.css";
 import { useOutletContext } from "react-router-dom";
 import { useEffect } from "react";
 

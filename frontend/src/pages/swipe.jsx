@@ -4,7 +4,7 @@ import { useOutletContext } from "react-router-dom";
 import { VscTriangleLeft, VscTriangleRight } from "react-icons/vsc";
 import { RxCross2 } from "react-icons/rx";
 import { GiCheckMark } from "react-icons/gi";
-const API = "http://localhost:5000/api";
+const API = "https://flashcard-app-264n.onrender.com/api";
 
 function Swipe() {
 	const [user, setUser] = useState(null);

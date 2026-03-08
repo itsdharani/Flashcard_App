@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import "../css/reviewMode.css";
 import { useOutletContext, useNavigate } from "react-router-dom";
 
-const API = "http://localhost:5000/api";
+const API = "https://flashcard-app-264n.onrender.com/api";
 
 function ReviewMode() {
   const [user, setUser] = useState(null);

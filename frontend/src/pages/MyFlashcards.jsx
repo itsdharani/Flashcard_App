@@ -11,7 +11,7 @@ import FlashcardForm from "../components/FlashcardForm.jsx";
 import FolderForm from "../components/FolderForm.jsx";
 import FAB from "../components/FAB.jsx";
 
-const API = "http://localhost:5000/api";
+const API = "https://flashcard-app-264n.onrender.com/api";
 
 const escapeCell = (str) => {
   if (str == null) return "";
