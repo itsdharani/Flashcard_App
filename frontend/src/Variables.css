@@ -18,6 +18,7 @@
     --card-back-text: #1a1208;
     --border: rgba(26, 18, 8, 0.08);
     --item-selected-bg: rgba(139, 94, 60, 0.05);
+    --fill: #c6af7eff;
 }
 
 [data-theme="dark"] {
@@ -40,4 +41,5 @@
     --card-back-text: #eecfb0;
     --border: rgba(255, 255, 255, 0.06);
     --item-selected-bg: rgba(212, 149, 106, 0.06);
+    --fill: #161b22;
 }

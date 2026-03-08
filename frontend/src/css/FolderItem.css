@@ -1,7 +1,7 @@
 @import url("../Variables.css");
 .folder-card {
     background: var(--card-front);
-    color: white;
+    color: var(--text-secondary);
     border-radius: 12px;
     padding: 1rem 1.5rem;
     width: 100%;

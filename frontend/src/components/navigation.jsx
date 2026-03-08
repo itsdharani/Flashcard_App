@@ -5,9 +5,6 @@ import *as AiIcons from "react-icons/ai";
 import { SidebarData } from './SidebarData'
 import { IconContext } from 'react-icons';
 
-// Navigation builds correct paths depending on auth state. If logged in,
-// prefix routes with /login so sidebar links target protected routes (e.g. /login/my).
-
 function Navigation({ iconcolor, sidebar, onClose }) {
     return (
         <> 
@@ -24,7 +21,6 @@ function Navigation({ iconcolor, sidebar, onClose }) {
                         const isLoggedIn = Boolean(user && user._id);
                         const prefix = isLoggedIn ? '/app' : '';
 
-                        // hide Home link when logged in per request
                         const items = SidebarData.filter(item => !(isLoggedIn && item.title === 'Home'));
 
                         return items.map((item, index) => {

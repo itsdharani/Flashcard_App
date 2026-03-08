@@ -32,7 +32,7 @@
 }
 
 .logo-flash svg {   
-    fill: pink;
+    fill: var(--fill);
 }
 
 .toggle-container {

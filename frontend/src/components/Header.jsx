@@ -29,7 +29,7 @@ function Header({ handleChange, icon: Icon, color1, color2, onCardClick, isLogge
                 </h1>
             </div>
 
-            {/* CENTER TITLE */}
+            
             <div className="header-center" style={{ flex: 1, textAlign: "center" }}>
                 {!hideTitle && (   
                     <div className="page-title" aria-live="polite" style={{ fontSize: 18, fontWeight: 600 }}>

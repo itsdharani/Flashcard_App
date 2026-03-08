@@ -45,7 +45,7 @@ function App() {
                                 iconcolor={isDark ? "white" : "black"}
                                 themeIcon={isDark ? FaSun : FaMoon}
                                 color1={isDark ? "#fffbc7" : "#283452"}
-                                color2={isDark ? "#a5417cff" : "black"}
+                                color2={isDark ? "#a89070"  : "#6b5c48"}
                                 handleThemeChange={() => setIsDark(!isDark)}
                                 pageTitle={pageTitle}
                                 setPageTitle={setPageTitle}

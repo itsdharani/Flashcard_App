@@ -116,7 +116,7 @@
     transform: scale(1.07);
 }
 
-/* Download sits just above the back button on the left */
+
 .fab-download {
     position: fixed;
     left: 20px;

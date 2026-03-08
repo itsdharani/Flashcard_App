@@ -43,7 +43,6 @@ function ReviewMode() {
       }
     }
 
-    // If not logged in, load from local storage instead of API
     if (!user) {
       const local = localStorage.getItem('local_folders');
       const parsed = local ? JSON.parse(local) : [];

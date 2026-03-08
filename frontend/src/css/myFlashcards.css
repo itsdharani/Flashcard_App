@@ -28,6 +28,7 @@
     width: 100%;
     max-width: 1100px;
     margin: 1rem auto 3.5rem auto;
+    color:var(--text-primary) !important;
 }
 
 .empty-msg {
