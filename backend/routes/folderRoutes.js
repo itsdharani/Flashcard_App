@@ -45,7 +45,7 @@ router.delete("/:userId/:folderIndex", async (req, res) => {
             return res.status(404).json({ error: "Folder not found" });
         }
 
-        // Remove folder at specified index
+        
         user.folders.splice(folderIndex, 1);
         await user.save();
 
