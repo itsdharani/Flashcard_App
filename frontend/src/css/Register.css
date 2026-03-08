@@ -1,129 +1,107 @@
 .register-page-container {
-  height: 100vh;
   display: flex;
-  justify-content: center;
   align-items: center;
-  overflow: hidden;
-  perspective: 1000px;
-  transform-style: preserve-3d;
-  background: linear-gradient(120deg, #0f172a, #1e293b, #334155);
-  color: white;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--background);
   position: relative;
-  font-family: "Poppins", sans-serif;
-}
-
-
-.register-bg {
-  position: absolute;
-  width: 100%;
-  height: 100%;
   overflow: hidden;
-  z-index: 0;
+  padding: 1rem;
 }
-
-.floating-card {
-  position: absolute;
-  width: 100px;
-  height: 70px;
-  background: var(--card-color);
-  border-radius: 12px;
-  opacity: 0.2;
-  transform-style: preserve-3d;
-  animation: float 30s linear infinite;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: white;
-  font-weight: bold;
-  font-size: 1rem;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-40px) rotate(180deg);
-  }
-  100% {
-    transform: translateY(0px) rotate(360deg);
-  }
-}
-
 
 .register-card {
-  z-index: 2;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(15px);
+  background: var(--side-bar);
   padding: 2.5rem;
-  border-radius: 20px;
-  box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
-  text-align: center;
-  width: 28rem;
-  transition: 0.3s ease;
-}
-
-.register-card:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 35px rgba(0, 255, 255, 0.4);
+  max-width: 26rem;
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+  z-index: 1;
 }
 
 .register-title {
-  font-size: 2rem;
-  font-weight: 800;
-  color: white;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
   text-align: center;
   margin-bottom: 2rem;
+  letter-spacing: -0.3px;
 }
 
-.register-card form {
+.register-form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
 }
 
-.register-card input {
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  outline: none;
+.input-group {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.input-icon {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--background);
+  color: var(--text-primary);
   font-size: 0.95rem;
-  transition: 0.2s ease;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  box-sizing: border-box;
 }
 
-.register-card input:focus {
-  background-color: #e0f2fe;
-  color: #0f172a;
+.input-field::placeholder {
+  color: var(--text-muted);
 }
 
-.register-card button {
-  margin-top: 10px;
-  padding: 10px;
-  background: linear-gradient(135deg, #38bdf8, #2563eb);
+.input-field:focus {
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 3px var(--item-selected-bg);
+}
+
+.submit-button {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.8rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--button-text);
+  background: var(--button-bg);
+  border-radius: 10px;
   border: none;
-  color: white;
-  font-weight: bold;
-  border-radius: 8px;
   cursor: pointer;
-  transition: 0.3s ease;
+  letter-spacing: 0.3px;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
-.register-card button:hover {
-  background: linear-gradient(135deg, #60a5fa, #3b82f6);
-  transform: translateY(-3px);
+.submit-button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
 }
-
 
 .login-redirect {
-  margin-top: 15px;
-  font-size: 0.9rem;
-  color: #e2e8f0;
+  text-align: center;
+  margin-top: 1.5rem;
+  color: var(--text-secondary) !important;
+  font-size: 0.875rem !important;
 }
 
 .login-link {
-  color: #38bdf8;
+  color: var(--text-accent);
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 500;
+  margin-left: 4px;
 }
 
 .login-link:hover {

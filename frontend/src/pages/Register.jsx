@@ -1,9 +1,7 @@
-import  { useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import "../css/Register.css";
-
-const NUM_CARDS = 25;
 
 function Register() {
   const navigate = useNavigate();
@@ -13,70 +11,31 @@ function Register() {
     password: "",
   });
 
-  const colors = ["#34d399", "#f472b6", "#60a5fa", "#facc15", "#a78bfa"];
-
-  const renderFlashcards = () =>
-    Array.from({ length: NUM_CARDS }, (_, i) => {
-      const left = Math.random() * 100 + "%";
-      const top = Math.random() * 100 + "%";
-      const duration = 18 + Math.random() * 10 + "s";
-      const delay = Math.random() * 5 + "s";
-      const rotateX = Math.random() * 360;
-      const rotateY = Math.random() * 360;
-      const depth = Math.random() * 200 - 100;
-      const color = colors[Math.floor(Math.random() * colors.length)];
-
-      return (
-        <div
-          key={i}
-          className="floating-card"
-          style={{
-            left,
-            top,
-            animationDuration: duration,
-            animationDelay: delay,
-            transform: `translateZ(${depth}px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`,
-            "--card-color": color,
-          }}
-        >
-          <div className="card-front">Q??</div>
-          <div className="card-back">A</div>
-        </div>
-      );
-    });
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const res = await fetch("https://flashcard-app-264n.onrender.com/api/users/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        navigate("/login");
+      } else {
+        alert(data.message || "Registration failed");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
 
-        try {
-            const res = await fetch("https://flashcard-app-264n.onrender.com/api/users/register", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify(formData),
-            });
-
-            const data = await res.json();
-            console.log(data);
-
-            if (res.ok) {
-                navigate("/login");
-            } else {
-                alert(data.message || "Registration failed");
-            }
-        } catch (error) {
-            console.error("Error:", error);
-        }
-    };
-
-
-    return (
+  return (
     <div className="register-page-container">
-      <div className="register-bg">{renderFlashcards()}</div>
-
       <motion.div
         className="register-card"
         initial={{ opacity: 0, y: 25 }}
@@ -84,36 +43,53 @@ function Register() {
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <h1 className="register-title">Create Account</h1>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            name="name"
-            placeholder="Name"
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Email"
-            onChange={handleChange}
-            required
-          />
-          <input
-            type="password"
-            name="password"
-            placeholder="Password"
-            onChange={handleChange}
-            required
-          />
-          <button type="submit">Register</button>
+
+        <form className="register-form" onSubmit={handleSubmit}>
+          <div className="input-group">
+            <i className="fa fa-user input-icon"></i>
+            <input
+              type="text"
+              name="name"
+              placeholder="Enter Name"
+              value={formData.name}
+              onChange={handleChange}
+              className="input-field"
+              required
+            />
+          </div>
+
+          <div className="input-group">
+            <i className="fa fa-envelope input-icon"></i>
+            <input
+              type="email"
+              name="email"
+              placeholder="Enter Email"
+              value={formData.email}
+              onChange={handleChange}
+              className="input-field"
+              required
+            />
+          </div>
+
+          <div className="input-group">
+            <i className="fa fa-lock input-icon"></i>
+            <input
+              type="password"
+              name="password"
+              placeholder="Enter Password"
+              value={formData.password}
+              onChange={handleChange}
+              className="input-field"
+              required
+            />
+          </div>
+
+          <button type="submit" className="submit-button">Register</button>
         </form>
 
         <p className="login-redirect">
           Already have an account?
-          <Link to="/login" className="login-link">
-            Log in
-          </Link>
+          <Link to="/login" className="login-link"> Log in</Link>
         </p>
       </motion.div>
     </div>
