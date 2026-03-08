@@ -18,6 +18,9 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 //routes
+app.get("/", (req, res) => {
+  res.send("API running");
+});
 app.use("/api/users", userRoutes);
 app.use("/api/folders", folderRoutes);
 app.use("/api/flashcards", flashcardRoutes);
