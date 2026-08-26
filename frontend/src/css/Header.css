@@ -32,7 +32,8 @@
 }
 
 .logo-flash svg {   
-    fill: var(--fill);
+    fill: none !important;
+    stroke: var(--fill);
 }
 
 .toggle-container {
@@ -42,4 +43,3 @@
 .page-title{
     color:var(--text-primary);
 }
-

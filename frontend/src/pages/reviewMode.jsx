@@ -26,8 +26,6 @@ function ReviewMode() {
   }, []);
 
   useEffect(() => {
-    if (!user) return;
-
     async function loadFolders() {
       try {
         setLoading(true);
@@ -43,15 +41,20 @@ function ReviewMode() {
       }
     }
 
-    if (!user) {
-      const local = localStorage.getItem('local_folders');
-      const parsed = local ? JSON.parse(local) : [];
-      setFolders(parsed);
-      setLoading(false);
+    if (user?._id) {
+      loadFolders();
       return;
     }
 
-    loadFolders();
+    try {
+      const local = localStorage.getItem("local_folders");
+      setFolders(local ? JSON.parse(local) : []);
+    } catch (error) {
+      console.error("Error loading local folders:", error);
+      setFolders([]);
+    } finally {
+      setLoading(false);
+    }
   }, [user]);
 
   const toggleFolder = (index) => {
@@ -73,8 +76,9 @@ function ReviewMode() {
 
   const handleModeSelect = (mode) => {
     sessionStorage.setItem("reviewFolderIndices", JSON.stringify(selectedFolderIndices));
-  if (mode === "swipe") navigate("/app/review/swipe");
-  else if (mode === "typing") navigate("/app/review/typing");
+    const prefix = user?._id ? "/app" : "";
+    if (mode === "swipe") navigate(`${prefix}/review/swipe`);
+    else if (mode === "typing") navigate(`${prefix}/review/typing`);
   };
 
   if (step === 0) {

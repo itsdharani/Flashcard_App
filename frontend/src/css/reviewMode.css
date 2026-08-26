@@ -30,9 +30,14 @@
 .review-title {
   color: var(--text-primary);
   margin-bottom: 2rem;
-  font-size: 1.75rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 1.1rem !important;
+  font-weight: 400 !important;
+  letter-spacing: normal;
+}
+
+.review-container,
+.review-container * {
+  font-weight: 400 !important;
 }
 
 .selection-info {

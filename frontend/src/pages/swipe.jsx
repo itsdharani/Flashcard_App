@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from "react";
 import "../css/swipe.css";
 import { useOutletContext } from "react-router-dom";
-import { VscTriangleLeft, VscTriangleRight } from "react-icons/vsc";
+import { VscTriangleRight } from "react-icons/vsc";
 import { RxCross2 } from "react-icons/rx";
 import { GiCheckMark } from "react-icons/gi";
+import { FaPause, FaPlay } from "react-icons/fa";
 const API = "https://flashcard-app-264n.onrender.com/api";
 
 function Swipe() {
@@ -300,7 +301,7 @@ function Swipe() {
 					<div className="card-counter-top">
 						<div className="card-count">Card {currentIndex + 1} of {flashcards.length}</div>
 						<div className="timer">{timeLeft}s left</div>
-						<div className="pause-indicator">{isPaused ? "⏸ Paused" : "▶ Playing"}</div>
+						<div className="pause-indicator">{isPaused ? <><FaPause /> Paused</> : <><FaPlay /> Playing</>}</div>
 					</div>
 
 					<div className="review-card-wrapper">
@@ -331,7 +332,7 @@ function Swipe() {
 						</button>
 						
 						<button className="control-btn pause" onClick={togglePause}>
-							{isPaused ? <VscTriangleRight size="30"/> : "⏸"}
+							{isPaused ? <VscTriangleRight size="30"/> : <FaPause size="24" />}
 						</button>
 						
 						<button className="control-btn right" onClick={handleRight}>

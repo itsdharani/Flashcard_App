@@ -6,12 +6,12 @@
     padding: 10px;
 }
 
-h2 {
+.demo-container > h2 {
     font-family: 'Georgia', serif;
     text-align: center;
-    font-weight: 300;
+    font-weight: 400;
     color: var(--text-primary) !important;
-    font-size: 5rem;
+    font-size: 2.4rem;
     margin-top: 2rem;
     margin-bottom: 0.5rem;
     background: none;
@@ -136,8 +136,8 @@ p {
 
 
 @media (max-width: 768px) {
-    h2 {
-        font-size: 2.5rem;
+    .demo-container > h2 {
+        font-size: 2rem;
         text-align: center;
         margin-left: 0;
     }
@@ -167,8 +167,8 @@ p {
 }
 
 @media (max-width: 480px) {
-    h2 {
-        font-size: 2rem;
+    .demo-container > h2 {
+        font-size: 1.7rem;
     }
     
     .title {

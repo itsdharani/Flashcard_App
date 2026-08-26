@@ -1,45 +1,45 @@
 :root {
-    --background: #fffdf9;
-    --side-bar: #faf8f4;
+    --background: #f7f9fc;
+    --side-bar: #eef3f9;
 
-    --text-primary: #1a1208;
-    --text-secondary: #6b5c48;
-    --text-accent: #8b5e3c;
-    --text-muted: #c4b09a;
+    --text-primary: #182235;
+    --text-secondary: #52657d;
+    --text-accent: #356bd3;
+    --text-muted: #7d8ca1;
     --text-white: #ffffff;
     --text-black: #000000;
 
-    --button-bg: linear-gradient(135deg, #d4956a 0%, #b8734a 100%);
+    --button-bg: linear-gradient(135deg, #4f8df7 0%, #356bd3 100%);
     --button-text: #ffffff;
 
-    --card-front: linear-gradient(135deg, #fdf0e4 0%, #fce8d8 100%);
-    --card-back: linear-gradient(135deg, #f5dfc8 0%, #eecfb0 100%);
-    --card-front-text: #1a1208;
-    --card-back-text: #1a1208;
-    --border: rgba(26, 18, 8, 0.08);
-    --item-selected-bg: rgba(139, 94, 60, 0.05);
-    --fill: #c6af7eff;
+    --card-front: linear-gradient(135deg, #dce7f7 0%, #cbdaf0 100%);
+    --card-back: linear-gradient(135deg, #c8daf5 0%, #b7ceee 100%);
+    --card-front-text: #182235;
+    --card-back-text: #182235;
+    --border: rgba(24, 34, 53, 0.1);
+    --item-selected-bg: rgba(53, 107, 211, 0.09);
+    --fill: #356bd3;
 }
 
 [data-theme="dark"] {
-    --background: #0d1117;
-    --side-bar: #161b22;
+    --background: #101827;
+    --side-bar: #172033;
 
-    --text-primary: #f5dfc8;
-    --text-secondary: #a89070;
-    --text-accent: #d4956a;
-    --text-muted: #4a3828;
+    --text-primary: #f3f6fb;
+    --text-secondary: #b8c5d8;
+    --text-accent: #79aafc;
+    --text-muted: #8190a5;
     --text-white: #ffffff;
     --text-black: #000000;
 
-    --button-bg: linear-gradient(135deg, #d4956a 0%, #b8734a 100%);
+    --button-bg: linear-gradient(135deg, #5b91ee 0%, #3b6ec9 100%);
     --button-text: #ffffff;
 
-    --card-front: linear-gradient(135deg, #1c1a16 0%, #181510 100%);
-    --card-back: linear-gradient(135deg, #211e18 0%, #1a1710 100%);
-    --card-front-text: #f5dfc8;
-    --card-back-text: #eecfb0;
-    --border: rgba(255, 255, 255, 0.06);
-    --item-selected-bg: rgba(212, 149, 106, 0.06);
-    --fill: #161b22;
+    --card-front: linear-gradient(135deg, #1d2940 0%, #182237 100%);
+    --card-back: linear-gradient(135deg, #273958 0%, #1e2d49 100%);
+    --card-front-text: #f3f6fb;
+    --card-back-text: #f3f6fb;
+    --border: rgba(184, 197, 216, 0.14);
+    --item-selected-bg: rgba(121, 170, 252, 0.14);
+    --fill: #79aafc;
 }

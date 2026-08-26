@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from "react";
 import "../css/settings.css";
 import { useOutletContext } from "react-router-dom";
+import { MdLockOutline, MdMailOutline } from "react-icons/md";
+import { BiLogOut } from "react-icons/bi";
 
 const API = "https://flashcard-app-264n.onrender.com/api";
 
@@ -121,7 +123,7 @@ function Settings() {
                 <div className="settings-group">
 
                     <div className={`settings-row clickable ${expanded === "email" ? "active" : ""}`} onClick={() => toggle("email")}>
-                        <div className="settings-row-icon">✉</div>
+                        <div className="settings-row-icon"><MdMailOutline /></div>
                         <div className="settings-row-content">
                             <span className="settings-row-title">Change Email</span>
                         </div>
@@ -145,7 +147,7 @@ function Settings() {
                     <div className="settings-divider" />
 
                     <div className={`settings-row clickable ${expanded === "password" ? "active" : ""}`} onClick={() => toggle("password")}>
-                        <div className="settings-row-icon">🔒</div>
+                        <div className="settings-row-icon"><MdLockOutline /></div>
                         <div className="settings-row-content">
                             <span className="settings-row-title">Change Password</span>
                         </div>
@@ -170,7 +172,7 @@ function Settings() {
                 <div className="settings-section-label">Session</div>
                 <div className="settings-group">
                     <div className="settings-row clickable danger-row" onClick={handleLogout}>
-                        <div className="settings-row-icon danger-icon">↩</div>
+                        <div className="settings-row-icon danger-icon"><BiLogOut /></div>
                         <div className="settings-row-content">
                             <span className="settings-row-title danger-title">Log Out</span>
                         </div>

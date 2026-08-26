@@ -15,7 +15,6 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LoggedInLayout from "./components/LoggedInLayout.jsx";
 import Settings from "./pages/Settings.jsx";
 import { useState, useEffect } from "react";
-import About from "./pages/about.jsx";
 import Swipe from "./pages/swipe.jsx";
 import Typing from "./pages/typing-mode.jsx";
 
@@ -42,10 +41,10 @@ function App() {
                 <Routes>         
                         {!isLoggedIn ? (
                             <Route path="/" element={<PublicLayout
-                                iconcolor={isDark ? "white" : "black"}
+                                iconcolor="var(--text-primary)"
                                 themeIcon={isDark ? FaSun : FaMoon}
-                                color1={isDark ? "#fffbc7" : "#283452"}
-                                color2={isDark ? "#a89070"  : "#6b5c48"}
+                                color1="var(--text-accent)"
+                                color2="var(--text-accent)"
                                 handleThemeChange={() => setIsDark(!isDark)}
                                 pageTitle={pageTitle}
                                 setPageTitle={setPageTitle}
@@ -57,7 +56,6 @@ function App() {
                                 <Route path="review/typing" element={<Typing />} />
                                 <Route path="not_memorized" element={<NotMemorized />} />
                                 <Route path="settings" element={<Settings />} />
-                                <Route path="about" element={<About />} />
                             </Route>
                         ) : (
                         <Route path="/" element={<Navigate to="/app/my" replace />} />
@@ -75,10 +73,10 @@ function App() {
                         element={
                             <ProtectedRoute isLoggedIn={isLoggedIn}>
                                 <LoggedInLayout
-                                    iconcolor={isDark ? "white" : "black"}
+                                    iconcolor="var(--text-primary)"
                                     themeIcon={isDark ? FaSun : FaMoon}
-                                    color1={isDark ? "#fffbc7" : "#283452"}
-                                    color2={isDark ? "#a5417cff" : "black"}
+                                    color1="var(--text-accent)"
+                                    color2="var(--text-accent)"
                                     handleThemeChange={() => setIsDark(!isDark)}
                                     pageTitle={pageTitle}
                                     setPageTitle={setPageTitle}
@@ -95,7 +93,6 @@ function App() {
 
                         <Route path="not_memorized" element={<NotMemorized />} />
                         <Route path="settings" element={<Settings />} />
-                        <Route path="about" element={<About />} />
                     </Route>
                 </Routes>
             </main>

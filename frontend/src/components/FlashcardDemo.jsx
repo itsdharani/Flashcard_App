@@ -3,9 +3,9 @@ import "../css/FlashcardDemo.css";
 
 const cards = [
   { question: "How does this site help?", answer: "Create, organize, and review flashcards easily." },
-  { question: "Can I use it offline?", answer: "Yes! Cards are saved locally without an account." },
+  { question: "How do I organize cards?", answer: "Group related cards into folders for focused study sessions." },
   { question: "How do I import cards?", answer: "Upload a CSV with Question and Answer columns." },
-  { question: "Is it free?", answer: "Completely free  no limits, no paywalls." },
+  { question: "How does review mode work?", answer: "Choose folders, then test yourself with swipe or typing mode." },
 ];
 
 function FlashcardDemo() {

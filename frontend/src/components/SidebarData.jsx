@@ -29,12 +29,6 @@ export const SidebarData = [
         cName: 'nav-text'
     },
     {
-        title: 'About',
-        path: '/about',
-        icon: <AiIcons.AiFillInfoCircle />,
-        cName: 'nav-text'
-    },
-    {
         title: 'Settings',
         path: '/settings',
         icon: <AiIcons.AiFillSetting />,

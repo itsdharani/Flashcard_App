@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "../css/typing-mode.css";
 import { useOutletContext } from "react-router-dom";
+import { FaArrowRight, FaCheck, FaClock, FaTimes } from "react-icons/fa";
 
 const API = "http://localhost:5000/api";
 
@@ -265,24 +266,24 @@ function Typing() {
 							<div className="back">
 								<div className="card-content">
 									<p className="answer-label">Your Answer:</p>
-									<p className="user-answer">"{userAnswer || "—"}"</p>
+									<p className="user-answer">"{userAnswer || "-"}"</p>
 
 									<p className="answer-label">Correct Answer:</p>
 									<p className="answer-text">{card.answer}</p>
 
 									{feedback === "correct" && (
-										<p className="feedback-correct">✔ Correct!</p>
+										<p className="feedback-correct"><FaCheck /> Correct!</p>
 									)}
 									{feedback === "wrong" && (
-										<p className="feedback-wrong">✖ Wrong</p>
+										<p className="feedback-wrong"><FaTimes /> Wrong</p>
 									)}
 									{feedback === "timeout" && (
-										<p className="feedback-timeout">⏱ Time's Up</p>
+										<p className="feedback-timeout"><FaClock /> Time's Up</p>
 									)}
 
 									<button onClick={nextCard} className="back-btn">
 										{currentIndex + 1 < flashcards.length 
-											? "Next Card →" 
+											? <><span>Next Card</span><FaArrowRight /></>
 											: "Finish"
 										}
 									</button>

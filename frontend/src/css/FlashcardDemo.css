@@ -60,8 +60,9 @@
     align-items: center;
     justify-content: center;
     text-align: center;
-    font-size: 1.8rem;
-    font-weight: 500 !important;
+    font-size: 1rem !important;
+    font-weight: 400 !important;
+    line-height: 1.4;
     padding: 30px;
 }
 
